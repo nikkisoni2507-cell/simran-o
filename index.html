@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simran Soni - Penultimate BA.LLB Law Student, Aspiring Litigator, and Legal Researcher.">
+    <title>Simran Soni | Advocate Portfolio & Legal Research Repository</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Pro / Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. CSS CUSTOM PROPERTIES - DARK NAVY & GOLD THEME
+           ========================================================================== */
+        :root {
+            --bg-primary: #070D18;
+            --bg-secondary: #0A1122;
+            --bg-card: #101A2E;
+            --bg-card-hover: #162238;
+            
+            --gold-primary: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-gradient: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 100%);
+
+            --text-light: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border-dark: #1E293B;
+            --border-gold: rgba(212, 175, 55, 0.3);
+
+            --font-heading: 'Cinzel', serif;
+            --font-serif: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+
+            --shadow-md: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+            --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-primary);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            letter-spacing: 0.5px;
+        }
+
+        a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        /* ==========================================================================
+           2. NAVIGATION BAR
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(7, 13, 24, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-dark);
+            padding: 1.1rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo-icon {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-title {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-link:hover { color: var(--gold-primary); }
+
+        .nav-cta {
+            padding: 9px 20px;
+            background: transparent;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 4px;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-primary);
+            color: var(--bg-primary);
+        }
+
+        /* ==========================================================================
+           3. HERO SECTION WITH CIRCULAR TILE IMAGE & GALLERY
+           ========================================================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            padding: 150px 6% 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3.5rem;
+            background: linear-gradient(180deg, rgba(7, 13, 24, 0.88) 0%, rgba(7, 13, 24, 0.98) 100%), 
+                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+
+        .hero-content { flex: 1.2; z-index: 2; }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold-primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold-primary);
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 3.8rem;
+            line-height: 1.15;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            color: var(--gold-primary);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-description {
+            font-size: 1.02rem;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin-bottom: 2.2rem;
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: #000;
+            padding: 13px 28px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline-gold {
+            border: 1px solid var(--border-gold);
+            color: var(--text-light);
+            padding: 13px 28px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 1rem;
+        }
+
+        /* Circular Profile Tile Image Styling */
+        .hero-profile-wrapper {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 4px solid var(--gold-primary);
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            flex-shrink: 0;
+        }
+
+        .hero-profile-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ==========================================================================
+           4. GENERAL SECTION HEADINGS
+           ========================================================================== */
+        .section-padding { padding: 100px 6%; }
+
+        .section-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-subtitle-tag {
+            color: var(--gold-primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-main-title {
+            font-family: var(--font-heading);
+            font-size: 2.3rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .section-title-line {
+            width: 70px;
+            height: 2px;
+            background: var(--gold-gradient);
+            margin: 0 auto;
+        }
+
+        /* ==========================================================================
+           5. CORE COMPETENCIES (REMOVED PERCENTAGES & PROGRESS BARS)
+           ========================================================================== */
+        .skills-bg { background: var(--bg-secondary); }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-group {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dark);
+            border-radius: 12px;
+            padding: 2.2rem 1.8rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-smooth);
+        }
+
+        .skill-group:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-3px);
+        }
+
+        .skill-group h3 {
+            color: var(--gold-light);
+            font-size: 1.15rem;
+            font-family: var(--font-heading);
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-dark);
+            padding-bottom: 0.8rem;
+        }
+
+        .skill-group h3 i {
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+        }
+
+        .skill-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skill-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 1.2rem;
+            color: #E2E8F0;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .skill-list li::before {
+            content: "•";
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -4px;
+        }
+
+        .skill-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ==========================================================================
+           6. HONORS & ACHIEVEMENTS
+           ========================================================================== */
+        .awards-section-bg {
+            background: linear-gradient(180deg, rgba(7, 13, 24, 0.92) 0%, rgba(7, 13, 24, 0.98) 100%),
+                        url('https://images.unsplash.com/photo-1436450412740-6b988f486c6b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .award-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dark);
+            border-radius: 12px;
+            padding: 2.8rem 2rem;
+            text-align: center;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .award-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-4px);
+        }
+
+        .award-icon-box {
+            width: 65px;
+            height: 65px;
+            border: 1px solid var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.4rem;
+            color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .award-card h4 {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: var(--font-heading);
+            font-weight: 800;
+        }
+
+        .award-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 130px; }
+            .skills-container, .awards-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo-icon">
+                <i class="fas fa-scale-balanced"></i>
+            </div>
+            <div class="nav-title">SIMRAN SONI</div>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#contact" class="nav-cta">Get In Touch</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION WITH CIRCULAR TILE IMAGE -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="status-badge">
+                <div class="pulse-dot"></div>
+                #OPENTOWORK | Penultimate Law Student
+            </div>
+            
+            <h1 class="hero-title">Simran Soni</h1>
+            <h2 class="hero-subtitle">Aspiring Litigator | Passionate Legal Researcher | Legal Intern</h2>
+            
+            <p class="hero-description">
+                Final-year integrated BA.LLB candidate at Subodh Law College, Jaipur. Experienced across Supreme Court constitutional practice, Admiralty and Maritime disputes, real estate due diligence, and corporate compliance under senior advocate mentorship.
+            </p>
+
+            <div>
+                <a href="#contact" class="btn-gold">
+                    <i class="fas fa-envelope"></i> Contact Me
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="btn-outline-gold">
+                    <i class="fab fa-linkedin"></i> LinkedIn Profile
+                </a>
+            </div>
+        </div>
+
+        <!-- CIRCULAR TILE PROFILE IMAGE -->
+        <div class="hero-profile-wrapper">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Simran Soni Profile Picture">
+        </div>
+    </header>
+
+    <!-- CORE COMPETENCIES SECTION (NO PERCENTAGES, CLEAN BULLET POINTS) -->
+    <section class="section-padding skills-bg" id="skills">
+        <div class="section-header">
+            <span class="section-subtitle-tag">Technical Expertise & Capabilities</span>
+            <h2 class="section-main-title">Core Competencies</h2>
+            <div class="section-title-line"></div>
+        </div>
+
+        <div class="skills-container">
+            <!-- Group 1: Drafting & Litigation -->
+            <div class="skill-group">
+                <h3><i class="fas fa-gavel"></i> Drafting & Litigation</h3>
+                <ul class="skill-list">
+                    <li>Pleadings & Case Summaries</li>
+                    <li>Show Cause & Legal Notices</li>
+                    <li>Title Search Reports (TSR)</li>
+                </ul>
+            </div>
+
+            <!-- Group 2: Legal Research -->
+            <div class="skill-group">
+                <h3><i class="fas fa-book-bookmark"></i> Legal Research</h3>
+                <ul class="skill-list">
+                    <li>Manupatra & SCC Online Research</li>
+                    <li>Statutory Interpretation</li>
+                    <li>Empirical Data Analysis</li>
+                </ul>
+            </div>
+
+            <!-- Group 3: Professional Communication -->
+            <div class="skill-group">
+                <h3><i class="fas fa-comments"></i> Professional Communication</h3>
+                <ul class="skill-list">
+                    <li>English (Advanced Written/Spoken)</li>
+                    <li>Hindi (Native / Courtroom Fluency)</li>
+                    <li>French (Basic Working Knowledge)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- HONORS & ACHIEVEMENTS SECTION -->
+    <section class="section-padding awards-section-bg">
+        <div class="section-header">
+            <span class="section-subtitle-tag">Recognitions & Mooting</span>
+            <h2 class="section-main-title">Honors & Achievements</h2>
+            <div class="section-title-line"></div>
+        </div>
+
+        <div class="awards-grid">
+            <div class="award-card">
+                <div class="award-icon-box"><i class="fas fa-microphone"></i></div>
+                <h4>Best Speaker & Best Intern</h4>
+                <p>Awarded by Honorable Justices G.K. Vyas & Ram Chandra Vyas at Rajasthan State Human Rights Commission.</p>
+            </div>
+
+            <div class="award-card">
+                <div class="award-icon-box"><i class="fas fa-trophy"></i></div>
+                <h4>Runner-Up & Best Researcher</h4>
+                <p>Secured Runner-Up Team and Best Researcher awards at Subodh Intra Moot Court Competition 2024.</p>
+            </div>
+
+            <div class="award-card">
+                <div class="award-icon-box"><i class="fas fa-globe"></i></div>
+                <h4>Quarter Finalist</h4>
+                <p>Quarter Finalist team at the 11th Ranka International Moot Court Competition.</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
